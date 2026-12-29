@@ -1,0 +1,1698 @@
+{
+  "entities": {
+    "MediaItem": {
+      "title": "MediaItem",
+      "description": "Homepage advertising flyer or 10-second video item uploaded and managed by an administrator.",
+      "type": "object",
+      "properties": {
+        "slotId": {
+          "type": "string",
+          "enum": [
+            "executive-10s",
+            "public-announcement",
+            "flyer-double",
+            "flyer",
+            "flyer-2",
+            "flyer-3",
+            "flyer-4",
+            "flyer-5",
+            "flyer-6",
+            "flyer-7",
+            "flyer-8",
+            "flyer-9",
+            "flyer-10",
+            "flyer-11",
+            "flyer-12",
+            "flyer-13",
+            "flyer-14",
+            "flyer-15",
+            "flyer-16",
+            "flyer-17",
+            "flyer-18",
+            "flyer-19",
+            "video-10s-1",
+            "video-10s-2",
+            "video-10s-3",
+            "video-10s-4"
+          ],
+          "description": "Target homepage placement slot."
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["flyer", "video"],
+          "description": "Media type category."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Display headline for the flyer or video."
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 280,
+          "description": "Optional short subtitle or campaign caption."
+        },
+        "mediaUrl": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 1000,
+          "pattern": "^https?://.+",
+          "description": "Public HTTPS/HTTP URL to the flyer image, YouTube video, or MP4 file."
+        },
+        "targetUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional click-through URL when visitors click the flyer or video."
+        },
+        "advertiserName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional advertiser or company name."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "When true, the media item is publicly visible on the homepage."
+        },
+        "displayOrder": {
+          "type": "integer",
+          "description": "Sort priority (0 to 999) when multiple items share a slot."
+        },
+        "uploadedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the admin who created this item."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "slotId",
+        "mediaType",
+        "title",
+        "subtitle",
+        "mediaUrl",
+        "targetUrl",
+        "advertiserName",
+        "isActive",
+        "displayOrder",
+        "uploadedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Verified administrator grant document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the granted admin."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Admin display label."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Role value strictly constrained to admin."
+        },
+        "grantedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the admin who granted access."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when granted."
+        }
+      },
+      "required": ["uid", "displayName", "role", "grantedByUid", "createdAt"]
+    },
+    "Exhibitor": {
+      "title": "Exhibitor",
+      "description": "Company registration and virtual exhibition stall profile for WBC International Global Live Virtual Exhibition.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "regNumber": { "type": "string", "maxLength": 80 },
+        "ownerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "representative": { "type": "string", "maxLength": 120 },
+        "country": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "countryCode": { "type": "string", "minLength": 2, "maxLength": 6 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 300 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "hallId": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "website": { "type": "string", "maxLength": 300 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "productsSummary": { "type": "string", "maxLength": 1500 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "bannerUrl": { "type": "string", "maxLength": 1000 },
+        "productImages": { "type": "array", "description": "Up to 6 HTTPS product image URLs." },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "catalogueUrl": { "type": "string", "maxLength": 1000 },
+        "socialLinks": { "type": "string", "maxLength": 500 },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected", "suspended"]
+        },
+        "isFeatured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "companyName",
+        "slug",
+        "regNumber",
+        "ownerName",
+        "representative",
+        "country",
+        "countryCode",
+        "city",
+        "address",
+        "category",
+        "hallId",
+        "email",
+        "whatsapp",
+        "website",
+        "description",
+        "productsSummary",
+        "logoUrl",
+        "bannerUrl",
+        "productImages",
+        "videoUrl",
+        "catalogueUrl",
+        "socialLinks",
+        "status",
+        "isFeatured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExhibitionEnquiry": {
+      "title": "ExhibitionEnquiry",
+      "description": "Visitor business enquiry or quotation request sent to an exhibitor.",
+      "type": "object",
+      "properties": {
+        "exhibitorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "exhibitorName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "visitorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "visitorEmail": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "visitorPhone": { "type": "string", "maxLength": 40 },
+        "companyName": { "type": "string", "maxLength": 140 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "enquiryType": { "type": "string", "enum": ["enquiry", "quotation"] },
+        "status": { "type": "string", "enum": ["new", "reviewed", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "exhibitorId",
+        "exhibitorName",
+        "visitorName",
+        "visitorEmail",
+        "visitorPhone",
+        "companyName",
+        "subject",
+        "message",
+        "enquiryType",
+        "status",
+        "createdAt"
+      ]
+    },
+    "ExhibitionMeeting": {
+      "title": "ExhibitionMeeting",
+      "description": "Online B2B video meeting request submitted by a visitor.",
+      "type": "object",
+      "properties": {
+        "exhibitorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "exhibitorName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "visitorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "visitorEmail": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "visitorPhone": { "type": "string", "maxLength": 40 },
+        "companyName": { "type": "string", "maxLength": 140 },
+        "preferredDate": { "type": "string", "maxLength": 60 },
+        "topic": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "exhibitorId",
+        "exhibitorName",
+        "visitorName",
+        "visitorEmail",
+        "visitorPhone",
+        "companyName",
+        "preferredDate",
+        "topic",
+        "status",
+        "createdAt"
+      ]
+    },
+    "ChatUserPublic": {
+      "title": "ChatUserPublic",
+      "description": "Public-safe WBC International Chat directory profile (no private email/phone).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "country": { "type": "string", "maxLength": 80 },
+        "companyName": { "type": "string", "maxLength": 140 },
+        "designation": { "type": "string", "maxLength": 120 },
+        "about": { "type": "string", "maxLength": 400 },
+        "availability": { "type": "string", "enum": ["online", "away", "busy", "offline"] },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "photoUrl",
+        "country",
+        "companyName",
+        "designation",
+        "about",
+        "availability",
+        "lastSeenAt",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatUserPrivate": {
+      "title": "ChatUserPrivate",
+      "description": "Owner-only private email and notification preferences for WBC International Chat.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "notifyInApp": { "type": "boolean" },
+        "notifySound": { "type": "boolean" },
+        "notifyPreview": { "type": "boolean" },
+        "showReadReceipts": { "type": "boolean" },
+        "showOnlineStatus": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "email",
+        "notifyInApp",
+        "notifySound",
+        "notifyPreview",
+        "showReadReceipts",
+        "showOnlineStatus",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct (1-to-1) or text-based group conversation thread in WBC International Chat.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "type": { "type": "string", "enum": ["direct", "group"] },
+        "name": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 300 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "memberUids": { "type": "array", "description": "Bounded list of 2 to 50 participant UIDs." },
+        "adminUids": { "type": "array", "description": "Bounded list of 1 to 10 group admin UIDs." },
+        "lastMessageText": { "type": "string", "maxLength": 300 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "lastMessageSenderUid": { "type": "string", "maxLength": 128 },
+        "lastMessageType": { "type": "string", "enum": ["text", "file"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "type",
+        "name",
+        "description",
+        "createdByUid",
+        "memberUids",
+        "adminUids",
+        "lastMessageText",
+        "lastMessageAt",
+        "lastMessageSenderUid",
+        "lastMessageType",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single text or approved file message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "type": { "type": "string", "enum": ["text", "file"] },
+        "text": { "type": "string", "maxLength": 4000 },
+        "fileId": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "fileMime": { "type": "string", "maxLength": 140 },
+        "fileSize": { "type": "integer" },
+        "fileUrl": { "type": "string", "maxLength": 2000 },
+        "fileStoragePath": { "type": "string", "maxLength": 500 },
+        "fileProvider": { "type": "string", "enum": ["storage", "firestore"] },
+        "status": { "type": "string", "enum": ["sent", "delivered", "read"] },
+        "readByUids": { "type": "array", "description": "UIDs that have read this message (max 50)." },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "senderUid",
+        "senderName",
+        "type",
+        "text",
+        "fileId",
+        "fileName",
+        "fileMime",
+        "fileSize",
+        "status",
+        "readByUids",
+        "isDeleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatFile": {
+      "title": "ChatFile",
+      "description": "Access-controlled metadata for Firebase Storage attachments (up to 100 MB, any file type) and legacy Firestore chunked attachments (<= 700 KB).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uploaderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uploaderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "allowedUids": { "type": "array", "description": "Conversation members permitted to read/download this file." },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "ext": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "sizeBytes": { "type": "integer" },
+        "chunkCount": { "type": "integer" },
+        "fileUrl": { "type": "string", "maxLength": 2000 },
+        "storagePath": { "type": "string", "maxLength": 500 },
+        "fileProvider": { "type": "string", "enum": ["storage", "firestore"] },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "conversationId",
+        "uploaderUid",
+        "uploaderName",
+        "allowedUids",
+        "fileName",
+        "mimeType",
+        "ext",
+        "sizeBytes",
+        "chunkCount",
+        "isDeleted",
+        "createdAt"
+      ]
+    },
+    "ChatFileChunk": {
+      "title": "ChatFileChunk",
+      "description": "Base64 slice stored separately under chatFiles/{fileId}/chunks to stay within free-tier Firestore limits.",
+      "type": "object",
+      "properties": {
+        "index": { "type": "integer" },
+        "data": { "type": "string", "minLength": 1, "maxLength": 250000 },
+        "uploaderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["index", "data", "uploaderUid", "createdAt"]
+    },
+    "ChatNotification": {
+      "title": "ChatNotification",
+      "description": "In-app notification targeted to a specific WBC Chat user.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "conversationId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["message", "group_add", "file", "system"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 300 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "recipientUid",
+        "senderUid",
+        "senderName",
+        "conversationId",
+        "type",
+        "title",
+        "body",
+        "isRead",
+        "createdAt"
+      ]
+    },
+    "ChatReport": {
+      "title": "ChatReport",
+      "description": "Reported user account, message, file, or group submitted for admin review.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reporterName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "targetType": { "type": "string", "enum": ["user", "message", "file", "group"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "conversationId": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved", "dismissed"] },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "reporterUid",
+        "reporterName",
+        "targetType",
+        "targetId",
+        "conversationId",
+        "reason",
+        "details",
+        "status",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GlobalRoomMessage": {
+      "title": "GlobalRoomMessage",
+      "description": "Real-time text message inside an official WBC International Chat community room.",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "enum": [
+            "general",
+            "trade-export",
+            "investors-jv",
+            "live-exhibition-marketplace",
+            "general-services",
+            "franchise-partners",
+            "chambers-mou",
+            "seeking-jobs",
+            "seeking-life-partner",
+            "events-expo",
+            "women-youth",
+            "student-internships",
+            "membership-vip",
+            "ambassadors-coordinators",
+            "advertising-media",
+            "wbc-administration",
+            "wbc-info-desk",
+            "it-department"
+          ]
+        },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "senderPhotoUrl": { "type": "string", "maxLength": 1000 },
+        "senderCountry": { "type": "string", "maxLength": 80 },
+        "senderDesignation": { "type": "string", "maxLength": 120 },
+        "text": { "type": "string", "maxLength": 2000 },
+        "isDeleted": { "type": "boolean" },
+        "readByUids": { "type": "array", "description": "UIDs of members who have seen this message (bounded to 50)." },
+        "reactions": { "type": "object", "description": "Map of allowed reaction keys (like, heart, handshake, rocket, fire, check) to UID arrays." },
+        "replyToId": { "type": "string", "maxLength": 128 },
+        "replyToSender": { "type": "string", "maxLength": 120 },
+        "replyToText": { "type": "string", "maxLength": 240 },
+        "isPinned": { "type": "boolean" },
+        "isEdited": { "type": "boolean" },
+        "voiceNoteId": { "type": "string", "maxLength": 128 },
+        "voiceMime": { "type": "string", "maxLength": 60 },
+        "voiceDurationSec": { "type": "integer" },
+        "voiceSizeBytes": { "type": "integer" },
+        "fileId": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "fileMime": { "type": "string", "maxLength": 140 },
+        "fileSize": { "type": "integer" },
+        "fileUrl": { "type": "string", "maxLength": 2000 },
+        "fileStoragePath": { "type": "string", "maxLength": 500 },
+        "fileProvider": { "type": "string", "enum": ["storage", "firestore"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomId",
+        "senderUid",
+        "senderName",
+        "senderPhotoUrl",
+        "senderCountry",
+        "senderDesignation",
+        "text",
+        "isDeleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MembershipSettings": {
+      "title": "MembershipSettings",
+      "description": "Admin-configurable fees, currencies, renewal period, commission rates, and payment instructions for Presidential VIP & Service Provider Network.",
+      "type": "object",
+      "properties": {
+        "currency": { "type": "string", "minLength": 3, "maxLength": 8 },
+        "vipFeeAmount": { "type": "number" },
+        "vipRenewalAmount": { "type": "number" },
+        "providerFeeAmount": { "type": "number" },
+        "renewalMonths": { "type": "integer" },
+        "referralCommissionPct": { "type": "number" },
+        "projectCommissionPct": { "type": "number" },
+        "jvFacilitationPct": { "type": "number" },
+        "paymentInstructions": { "type": "string", "maxLength": 2000 },
+        "paymentMethods": { "type": "array", "description": "Up to 10 configured payment method labels." },
+        "feesConfigured": { "type": "boolean" },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "currency",
+        "vipFeeAmount",
+        "vipRenewalAmount",
+        "providerFeeAmount",
+        "renewalMonths",
+        "referralCommissionPct",
+        "projectCommissionPct",
+        "jvFacilitationPct",
+        "paymentInstructions",
+        "paymentMethods",
+        "feesConfigured",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "VipMembership": {
+      "title": "VipMembership",
+      "description": "Presidential VIP Membership record keyed by Firebase Auth UID (mandatory prerequisite for Official Service Provider registration).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "applicationRef": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "membershipId": { "type": "string", "maxLength": 64 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "country": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "companyName": { "type": "string", "maxLength": 140 },
+        "designation": { "type": "string", "maxLength": 120 },
+        "businessRegNo": { "type": "string", "maxLength": 80 },
+        "supportingDocUrl": { "type": "string", "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "submitted",
+            "payment_pending",
+            "payment_under_review",
+            "under_verification",
+            "approved",
+            "active",
+            "renewal_due",
+            "expired",
+            "suspended",
+            "rejected"
+          ]
+        },
+        "paymentVerified": { "type": "boolean" },
+        "issueDate": { "type": "string", "maxLength": 40 },
+        "expiryDate": { "type": "string", "maxLength": 40 },
+        "verificationCode": { "type": "string", "maxLength": 64 },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "applicationRef",
+        "membershipId",
+        "fullName",
+        "email",
+        "phone",
+        "whatsapp",
+        "country",
+        "city",
+        "companyName",
+        "designation",
+        "businessRegNo",
+        "supportingDocUrl",
+        "notes",
+        "status",
+        "paymentVerified",
+        "issueDate",
+        "expiryDate",
+        "verificationCode",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VipPayment": {
+      "title": "VipPayment",
+      "description": "Auditable payment submission record (no card numbers, CVV, or payment passwords).",
+      "type": "object",
+      "properties": {
+        "applicantUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "applicantName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "purpose": { "type": "string", "enum": ["vip_membership", "vip_renewal", "provider_registration"] },
+        "paymentRef": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 8 },
+        "method": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "transactionId": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "paymentDate": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "receiptUrl": { "type": "string", "maxLength": 500 },
+        "verificationStatus": { "type": "string", "enum": ["pending", "under_review", "verified", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "applicantUid",
+        "applicantName",
+        "purpose",
+        "paymentRef",
+        "amount",
+        "currency",
+        "method",
+        "transactionId",
+        "paymentDate",
+        "receiptUrl",
+        "verificationStatus",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ServiceProviderApp": {
+      "title": "ServiceProviderApp",
+      "description": "Multi-step Official WBC Service Provider application strictly gated by active Presidential VIP Membership.",
+      "type": "object",
+      "properties": {
+        "applicationRef": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "applicantUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "vipMembershipId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "designation": { "type": "string", "maxLength": 120 },
+        "country": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "businessRegNo": { "type": "string", "maxLength": 80 },
+        "establishedYear": { "type": "string", "maxLength": 10 },
+        "website": { "type": "string", "maxLength": 300 },
+        "businessAddress": { "type": "string", "maxLength": 300 },
+        "countryOfReg": { "type": "string", "maxLength": 80 },
+        "companyProfile": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "primaryCategory": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "additionalCategories": { "type": "array", "description": "Up to 15 additional category titles from the 50 official categories." },
+        "serviceDescription": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "experienceYears": { "type": "string", "maxLength": 40 },
+        "countriesServed": { "type": "string", "maxLength": 300 },
+        "targetMarkets": { "type": "string", "maxLength": 300 },
+        "languagesSupported": { "type": "string", "maxLength": 200 },
+        "docRegCertUrl": { "type": "string", "maxLength": 500 },
+        "docLicenseUrl": { "type": "string", "maxLength": 500 },
+        "docTaxUrl": { "type": "string", "maxLength": 500 },
+        "docProfilePdfUrl": { "type": "string", "maxLength": 500 },
+        "docRepIdUrl": { "type": "string", "maxLength": 500 },
+        "docSupportUrl": { "type": "string", "maxLength": 500 },
+        "declarationAccepted": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": ["submitted", "under_review", "documents_required", "approved", "active", "suspended", "rejected"]
+        },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "applicationRef",
+        "applicantUid",
+        "vipMembershipId",
+        "fullName",
+        "designation",
+        "country",
+        "city",
+        "phone",
+        "whatsapp",
+        "email",
+        "companyName",
+        "businessRegNo",
+        "establishedYear",
+        "website",
+        "businessAddress",
+        "countryOfReg",
+        "companyProfile",
+        "logoUrl",
+        "primaryCategory",
+        "additionalCategories",
+        "serviceDescription",
+        "experienceYears",
+        "countriesServed",
+        "targetMarkets",
+        "languagesSupported",
+        "docRegCertUrl",
+        "docLicenseUrl",
+        "docTaxUrl",
+        "docProfilePdfUrl",
+        "docRepIdUrl",
+        "docSupportUrl",
+        "declarationAccepted",
+        "status",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OfficialProvider": {
+      "title": "OfficialProvider",
+      "description": "Public-safe Global Service Provider Directory entry (NO private docs, IDs, or payment records).",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "vipMembershipId": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "certificateCode": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "country": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "primaryCategory": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "approvedCategories": { "type": "array", "description": "Up to 16 approved official categories." },
+        "industry": { "type": "string", "maxLength": 120 },
+        "introduction": { "type": "string", "maxLength": 2000 },
+        "servicesOffered": { "type": "string", "maxLength": 2000 },
+        "website": { "type": "string", "maxLength": 300 },
+        "businessContact": { "type": "string", "maxLength": 140 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "languagesSupported": { "type": "string", "maxLength": 200 },
+        "targetMarkets": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "issueDate": { "type": "string", "maxLength": 40 },
+        "expiryDate": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid",
+        "vipMembershipId",
+        "certificateCode",
+        "companyName",
+        "logoUrl",
+        "country",
+        "city",
+        "primaryCategory",
+        "approvedCategories",
+        "industry",
+        "introduction",
+        "servicesOffered",
+        "website",
+        "businessContact",
+        "whatsapp",
+        "languagesSupported",
+        "targetMarkets",
+        "status",
+        "issueDate",
+        "expiryDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VipVerification": {
+      "title": "VipVerification",
+      "description": "Public QR verification record containing only non-PII credential details.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "kind": { "type": "string", "enum": ["vip", "provider"] },
+        "holderName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "companyName": { "type": "string", "maxLength": 140 },
+        "country": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["active", "suspended", "expired", "revoked"] },
+        "issueDate": { "type": "string", "maxLength": 40 },
+        "expiryDate": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "kind", "holderName", "companyName", "country", "status", "issueDate", "expiryDate", "updatedAt"]
+    },
+    "VipCommissionRecord": {
+      "title": "VipCommissionRecord",
+      "description": "Auditable commission and invoice ledger entry managed exclusively by WBC Admin.",
+      "type": "object",
+      "properties": {
+        "providerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "providerName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "invoiceRef": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "category": {
+          "type": "string",
+          "enum": ["membership_fee", "renewal_fee", "provider_fee", "referral_commission", "project_commission", "jv_fee", "marketing_package"]
+        },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 8 },
+        "percentage": { "type": "number" },
+        "agreementRef": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["pending", "invoiced", "paid", "disputed", "cancelled"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "providerUid",
+        "providerName",
+        "invoiceRef",
+        "category",
+        "amount",
+        "currency",
+        "percentage",
+        "agreementRef",
+        "status",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VipNotification": {
+      "title": "VipNotification",
+      "description": "In-app notification for VIP Membership and Official Service Provider workflow milestones.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "enum": ["vip", "payment", "provider", "renewal", "system"] },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "title", "body", "category", "isRead", "createdAt"]
+    },
+    "VipAuditLog": {
+      "title": "VipAuditLog",
+      "description": "Immutable administrative audit log entry.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 140 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "targetCollection": { "type": "string", "maxLength": 64 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetCollection", "targetId", "summary", "createdAt"]
+    },
+    "ClassifiedListing": {
+      "title": "ClassifiedListing",
+      "description": "Real Estate, House, Shop, Plot, Rent, and Free OLX-style Service classified listings inside WBC International Marketplace, managed via Admin Portal.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "listingType": {
+          "type": "string",
+          "enum": ["property-sale", "house", "shop", "plot", "rent", "free-service"]
+        },
+        "purpose": { "type": "string", "enum": ["sale", "rent", "service"] },
+        "country": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "area": { "type": "string", "maxLength": 120 },
+        "sizeLabel": { "type": "string", "maxLength": 60 },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "enum": ["PKR", "USD", "AED", "GBP", "EUR"] },
+        "isFree": { "type": "boolean" },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1200 },
+        "contactName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "contactPhone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "isFeatured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "listingType",
+        "purpose",
+        "country",
+        "city",
+        "area",
+        "sizeLabel",
+        "price",
+        "currency",
+        "isFree",
+        "description",
+        "contactName",
+        "contactPhone",
+        "whatsapp",
+        "imageUrl",
+        "status",
+        "isFeatured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BusinessDirectoryEntry": {
+      "title": "Business Directory Entry",
+      "description": "Verified global company profile shared across www.wbcintl.com (featured showcase & search) and www.wbcportal.com (member portal) using one Firebase database and single WBC Login.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "businessType": {
+          "type": "string",
+          "enum": [
+            "B2B",
+            "B2C",
+            "B2B & B2C",
+            "Service Provider",
+            "Manufacturer",
+            "Exporter",
+            "Importer",
+            "Investor",
+            "University / Institute",
+            "Real Estate"
+          ]
+        },
+        "country": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 240 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1600 },
+        "productsServices": { "type": "string", "maxLength": 600 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "website": { "type": "string", "maxLength": 300 },
+        "businessEmail": { "type": "string", "maxLength": 140 },
+        "businessPhone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "establishedYear": { "type": "string", "maxLength": 10 },
+        "employeeSize": { "type": "string", "maxLength": 40 },
+        "membershipTier": {
+          "type": "string",
+          "enum": [
+            "Standard Member",
+            "Business Development Card",
+            "CEO & Executive Member",
+            "Presidential VIP Member"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected", "suspended"]
+        },
+        "isVerified": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "portalVisible": { "type": "boolean" },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid",
+        "companyName",
+        "category",
+        "businessType",
+        "country",
+        "city",
+        "address",
+        "tagline",
+        "description",
+        "productsServices",
+        "logoUrl",
+        "website",
+        "businessEmail",
+        "businessPhone",
+        "whatsapp",
+        "establishedYear",
+        "employeeSize",
+        "membershipTier",
+        "status",
+        "isVerified",
+        "isFeatured",
+        "portalVisible",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StaffRole": {
+      "title": "StaffRole",
+      "description": "RBAC assignment for WBC Automation Center staff.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["super_admin", "country_manager", "state_manager", "city_coordinator", "finance_manager", "membership_manager", "marketing_manager"] },
+        "assignedCountry": { "type": "string" },
+        "assignedRegion": { "type": "string" },
+        "assignedCity": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "grantedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "assignedCountry", "assignedRegion", "assignedCity", "status", "grantedByUid", "createdAt", "updatedAt"]
+    },
+    "AutomationWorkflow": {
+      "title": "AutomationWorkflow",
+      "description": "Configurable trigger-condition-action automation rule.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "trigger": { "type": "string" },
+        "conditionField": { "type": "string" },
+        "conditionValue": { "type": "string" },
+        "actionType": { "type": "string" },
+        "requiresApproval": { "type": "boolean" },
+        "notifyEmail": { "type": "boolean" },
+        "notifyWhatsApp": { "type": "boolean" },
+        "scheduleCron": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "templateId": { "type": "string" },
+        "runCount": { "type": "number" },
+        "failCount": { "type": "number" },
+        "lastRunAt": { "type": "string", "format": "date-time" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "trigger", "conditionField", "conditionValue", "actionType", "requiresApproval", "notifyEmail", "notifyWhatsApp", "scheduleCron", "enabled", "templateId", "runCount", "failCount", "lastRunAt", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "AutomationRun": {
+      "title": "AutomationRun",
+      "description": "Immutable execution history record for workflows and manual comms handoffs.",
+      "type": "object",
+      "properties": {
+        "workflowId": { "type": "string" },
+        "workflowName": { "type": "string" },
+        "trigger": { "type": "string" },
+        "status": { "type": "string", "enum": ["success", "pending_approval", "manual_handoff", "not_configured", "failed"] },
+        "targetRef": { "type": "string" },
+        "summary": { "type": "string" },
+        "errorMessage": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["workflowId", "workflowName", "trigger", "status", "targetRef", "summary", "errorMessage", "actorUid", "actorEmail", "createdAt"]
+    },
+    "AutomationTemplate": {
+      "title": "AutomationTemplate",
+      "description": "Email and WhatsApp reusable communication templates.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "channel": { "type": "string", "enum": ["email", "whatsapp", "both"] },
+        "subject": { "type": "string" },
+        "body": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "updatedByUid": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "channel", "subject", "body", "isActive", "updatedByUid", "updatedAt"]
+    },
+    "AutomationLead": {
+      "title": "AutomationLead",
+      "description": "CRM sales lead and follow-up record.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "companyName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "country": { "type": "string" },
+        "city": { "type": "string" },
+        "source": { "type": "string" },
+        "pipelineStage": { "type": "string", "enum": ["new", "contacted", "qualified", "proposal", "won", "lost"] },
+        "assignedUid": { "type": "string" },
+        "assignedName": { "type": "string" },
+        "assignedRole": { "type": "string" },
+        "followUpDate": { "type": "string" },
+        "estimatedValue": { "type": "number" },
+        "currency": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "companyName", "email", "phone", "whatsapp", "country", "city", "source", "pipelineStage", "assignedUid", "assignedName", "assignedRole", "followUpDate", "estimatedValue", "currency", "notes", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "AutomationTask": {
+      "title": "AutomationTask",
+      "description": "Assigned internal staff task.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "assignedToUid": { "type": "string" },
+        "assignedToName": { "type": "string" },
+        "assignedRole": { "type": "string" },
+        "relatedType": { "type": "string" },
+        "relatedId": { "type": "string" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "urgent"] },
+        "dueDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["todo", "in_progress", "review", "done"] },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "assignedToUid", "assignedToName", "assignedRole", "relatedType", "relatedId", "priority", "dueDate", "status", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "AutomationNetworkMember": {
+      "title": "AutomationNetworkMember",
+      "description": "Coordinators, Ambassadors, Country JV, and City JV partner records.",
+      "type": "object",
+      "properties": {
+        "networkType": { "type": "string", "enum": ["coordinator", "ambassador", "country_jv", "city_jv"] },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "country": { "type": "string" },
+        "city": { "type": "string" },
+        "tier": { "type": "string" },
+        "referralCode": { "type": "string" },
+        "commissionPct": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "approved", "active", "suspended"] },
+        "paymentVerified": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["networkType", "fullName", "email", "phone", "whatsapp", "country", "city", "tier", "referralCode", "commissionPct", "status", "paymentVerified", "notes", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "AutomationCommissionEntry": {
+      "title": "AutomationCommissionEntry",
+      "description": "Verified-transaction-only referral commission ledger.",
+      "type": "object",
+      "properties": {
+        "beneficiaryName": { "type": "string" },
+        "beneficiaryRole": { "type": "string", "enum": ["coordinator", "ambassador", "country_jv", "city_jv", "service_provider"] },
+        "referralCode": { "type": "string" },
+        "transactionRef": { "type": "string" },
+        "grossAmount": { "type": "number" },
+        "currency": { "type": "string" },
+        "commissionPct": { "type": "number" },
+        "commissionAmount": { "type": "number" },
+        "paymentVerified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["blocked_unverified", "pending_approval", "approved", "paid", "rejected"] },
+        "approvedByUid": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["beneficiaryName", "beneficiaryRole", "referralCode", "transactionRef", "grossAmount", "currency", "commissionPct", "commissionAmount", "paymentVerified", "status", "approvedByUid", "notes", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "AutomationEventRegistration": {
+      "title": "AutomationEventRegistration",
+      "description": "Conference and event attendee registration.",
+      "type": "object",
+      "properties": {
+        "eventName": { "type": "string" },
+        "attendeeName": { "type": "string" },
+        "companyName": { "type": "string" },
+        "email": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "country": { "type": "string" },
+        "ticketType": { "type": "string" },
+        "paymentRef": { "type": "string" },
+        "paymentVerified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "checked_in", "cancelled"] },
+        "certificateIssued": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventName", "attendeeName", "companyName", "email", "whatsapp", "country", "ticketType", "paymentRef", "paymentVerified", "status", "certificateIssued", "createdAt", "updatedAt"]
+    },
+    "AutomationAuditLog": {
+      "title": "AutomationAuditLog",
+      "description": "Append-only immutable audit trail for WBC Automation Center actions.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "actorRole": { "type": "string" },
+        "module": { "type": "string" },
+        "action": { "type": "string" },
+        "targetId": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "actorRole", "module", "action", "targetId", "summary", "createdAt"]
+    },
+    "AutomationSettings": {
+      "title": "AutomationSettings",
+      "description": "Non-secret operational integration preferences for free-first Email/WhatsApp modes.",
+      "type": "object",
+      "properties": {
+        "emailMode": { "type": "string", "enum": ["free_mailto", "smtp_env"] },
+        "smtpHost": { "type": "string" },
+        "smtpPort": { "type": "string" },
+        "smtpFrom": { "type": "string" },
+        "whatsappMode": { "type": "string", "enum": ["free_wame", "cloud_api_env"] },
+        "whatsappBusinessNumber": { "type": "string" },
+        "reminders30Days": { "type": "boolean" },
+        "reminders7Days": { "type": "boolean" },
+        "remindersOnExpiry": { "type": "boolean" },
+        "defaultCurrency": { "type": "string" },
+        "notes": { "type": "string" },
+        "updatedByUid": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["emailMode", "smtpHost", "smtpPort", "smtpFrom", "whatsappMode", "whatsappBusinessNumber", "reminders30Days", "reminders7Days", "remindersOnExpiry", "defaultCurrency", "notes", "updatedByUid", "updatedAt"]
+    },
+    "AiConversation": {
+      "title": "AiConversation",
+      "description": "Saved user conversation thread metadata for the 5 central WBC AI Agents.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "ownerEmail": { "type": "string" },
+        "agentId": { "type": "string", "enum": ["portal-guide", "marketplace-trade", "global-expansion", "careers-community", "admin-command"] },
+        "title": { "type": "string" },
+        "language": { "type": "string", "enum": ["en", "ur"] },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "ownerEmail", "agentId", "title", "language", "messageCount", "createdAt", "updatedAt"]
+    },
+    "AiMessage": {
+      "title": "AiMessage",
+      "description": "Immutable user or assistant message inside a WBC AI conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "agentId": { "type": "string", "enum": ["portal-guide", "marketplace-trade", "global-expansion", "careers-community", "admin-command"] },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string" },
+        "language": { "type": "string", "enum": ["en", "ur"] },
+        "model": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "ownerUid", "agentId", "role", "content", "language", "model", "createdAt"]
+    },
+    "AiActionRequest": {
+      "title": "AiActionRequest",
+      "description": "Level 2 AI action request requiring human Admin approval before entering WBC Automation Center.",
+      "type": "object",
+      "properties": {
+        "requesterUid": { "type": "string" },
+        "requesterEmail": { "type": "string" },
+        "agentId": { "type": "string" },
+        "requestType": { "type": "string", "enum": ["support_request", "b2b_matching_request", "jv_proposal_draft", "followup_task", "marketing_campaign_draft", "monthly_report_request"] },
+        "title": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "sent_to_automation"] },
+        "automationRefId": { "type": "string" },
+        "reviewedByUid": { "type": "string" },
+        "reviewNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requesterUid", "requesterEmail", "agentId", "requestType", "title", "details", "status", "automationRefId", "reviewedByUid", "reviewNote", "createdAt", "updatedAt"]
+    },
+    "AiAgentSetting": {
+      "title": "AiAgentSetting",
+      "description": "Admin-controlled configuration for each of the 5 central WBC AI Agents.",
+      "type": "object",
+      "properties": {
+        "agentId": { "type": "string", "enum": ["portal-guide", "marketplace-trade", "global-expansion", "careers-community", "admin-command"] },
+        "enabled": { "type": "boolean" },
+        "allowMembers": { "type": "boolean" },
+        "allowStaff": { "type": "boolean" },
+        "dailyLimitPerUser": { "type": "integer" },
+        "supportedLanguages": { "type": "array" },
+        "customInstruction": { "type": "string" },
+        "escalationContact": { "type": "string" },
+        "updatedByUid": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["agentId", "enabled", "allowMembers", "allowStaff", "dailyLimitPerUser", "supportedLanguages", "customInstruction", "escalationContact", "updatedByUid", "updatedAt"]
+    },
+    "AiKnowledgeEntry": {
+      "title": "AiKnowledgeEntry",
+      "description": "Approved custom WBC knowledge base entries curated by Admin.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "sourceUrl": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "updatedByUid": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "title", "content", "sourceUrl", "isActive", "updatedByUid", "updatedAt"]
+    },
+    "AiActivityLog": {
+      "title": "AiActivityLog",
+      "description": "Append-only audit log of WBC AI Agents events, denials, and configuration changes.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "actorRole": { "type": "string" },
+        "agentId": { "type": "string" },
+        "eventType": { "type": "string", "enum": ["chat", "access_denied", "api_error", "action_request", "settings_update", "kb_update"] },
+        "status": { "type": "string", "enum": ["ok", "error", "denied", "not_configured"] },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "actorRole", "agentId", "eventType", "status", "summary", "createdAt"]
+    },
+    "RoomVoiceNote": {
+      "title": "RoomVoiceNote",
+      "description": "Metadata for free-tier chunked Community room voice message (<= 500 KB, <= 95s).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "roomId": { "type": "string" },
+        "uploaderUid": { "type": "string" },
+        "uploaderName": { "type": "string" },
+        "mimeType": { "type": "string", "enum": ["audio/webm", "audio/mp4", "audio/ogg", "audio/mpeg"] },
+        "durationSec": { "type": "integer" },
+        "sizeBytes": { "type": "integer" },
+        "chunkCount": { "type": "integer" },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "roomId", "uploaderUid", "uploaderName", "mimeType", "durationSec", "sizeBytes", "chunkCount", "isDeleted", "createdAt"]
+    },
+    "RoomVoiceNoteChunk": {
+      "title": "RoomVoiceNoteChunk",
+      "description": "Compressed base64 audio slice for a Community voice message.",
+      "type": "object",
+      "properties": {
+        "index": { "type": "integer" },
+        "data": { "type": "string" },
+        "uploaderUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["index", "data", "uploaderUid", "createdAt"]
+    },
+    "RoomFile": {
+      "title": "RoomFile",
+      "description": "Metadata for documents, media, and large files shared in an official WBC Community lounge (up to 100 MB via Firebase Storage, or <= 700 KB via Firestore chunks).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "roomId": { "type": "string" },
+        "uploaderUid": { "type": "string" },
+        "uploaderName": { "type": "string" },
+        "fileName": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "ext": { "type": "string" },
+        "sizeBytes": { "type": "integer" },
+        "chunkCount": { "type": "integer" },
+        "fileUrl": { "type": "string", "maxLength": 2000 },
+        "storagePath": { "type": "string", "maxLength": 500 },
+        "fileProvider": { "type": "string", "enum": ["storage", "firestore"] },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "roomId", "uploaderUid", "uploaderName", "fileName", "mimeType", "ext", "sizeBytes", "chunkCount", "isDeleted", "createdAt"]
+    },
+    "RoomFileChunk": {
+      "title": "RoomFileChunk",
+      "description": "Base64 slice for a free-tier document or image shared in an official WBC Community lounge.",
+      "type": "object",
+      "properties": {
+        "index": { "type": "integer" },
+        "data": { "type": "string" },
+        "uploaderUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["index", "data", "uploaderUid", "createdAt"]
+    },
+    "ChatCall": {
+      "title": "ChatCall",
+      "description": "Free-tier peer-to-peer WebRTC voice/video call signaling document between two verified WBC Chat members.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "callerUid": { "type": "string" },
+        "callerName": { "type": "string" },
+        "callerPhotoUrl": { "type": "string" },
+        "calleeUid": { "type": "string" },
+        "calleeName": { "type": "string" },
+        "participantUids": { "type": "array", "items": { "type": "string" } },
+        "mode": { "type": "string", "enum": ["audio", "video"] },
+        "status": { "type": "string", "enum": ["ringing", "answered", "declined", "ended", "missed"] },
+        "offer": { "type": "string" },
+        "answer": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "conversationId", "callerUid", "callerName", "callerPhotoUrl", "calleeUid", "calleeName", "participantUids", "mode", "status", "offer", "answer", "createdAt", "updatedAt"]
+    },
+    "ChatCallCandidate": {
+      "title": "ChatCallCandidate",
+      "description": "WebRTC ICE candidate exchanged via Firestore signaling during a peer-to-peer call.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["caller", "callee"] },
+        "senderUid": { "type": "string" },
+        "candidate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "senderUid", "candidate", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/mediaItems/{itemId}": {
+      "schema": { "$ref": "#/entities/MediaItem" },
+      "description": "Published and draft homepage flyers and 10-second videos managed through the Admin Media Portal."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Private RBAC registry of authorized admin UIDs."
+    },
+    "/exhibitors/{exhibitorId}": {
+      "schema": { "$ref": "#/entities/Exhibitor" },
+      "description": "Virtual exhibition company stalls; public reads limited to approved status, registrations default to pending."
+    },
+    "/exhibitionEnquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/ExhibitionEnquiry" },
+      "description": "Private visitor business enquiries and quotation requests (admin read only)."
+    },
+    "/exhibitionMeetings/{meetingId}": {
+      "schema": { "$ref": "#/entities/ExhibitionMeeting" },
+      "description": "Private B2B meeting requests (admin read only)."
+    },
+    "/chatUsers/{uid}": {
+      "schema": { "$ref": "#/entities/ChatUserPublic" },
+      "description": "Public-safe directory profiles for WBC International Chat members."
+    },
+    "/chatUsers/{uid}/private/{docId}": {
+      "schema": { "$ref": "#/entities/ChatUserPrivate" },
+      "description": "Owner-only email and notification preferences."
+    },
+    "/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct and text-based group conversations scoped strictly to memberUids."
+    },
+    "/conversations/{convId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Text and file messages strictly gated by parent conversation membership."
+    },
+    "/chatFiles/{fileId}": {
+      "schema": { "$ref": "#/entities/ChatFile" },
+      "description": "Approved file metadata strictly restricted to conversation participants and admins."
+    },
+    "/chatFiles/{fileId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/ChatFileChunk" },
+      "description": "Free-tier base64 file slices strictly restricted to conversation participants and admins."
+    },
+    "/chatNotifications/{notifId}": {
+      "schema": { "$ref": "#/entities/ChatNotification" },
+      "description": "In-app notifications readable and manageable only by the recipient."
+    },
+    "/chatReports/{reportId}": {
+      "schema": { "$ref": "#/entities/ChatReport" },
+      "description": "Abuse and content reports creatable by members and reviewable strictly by admins."
+    },
+    "/chatRooms/{roomId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/GlobalRoomMessage" },
+      "description": "Real-time community chat messages inside official WBC International Chat rooms."
+    },
+    "/membershipSettings/{configId}": {
+      "schema": { "$ref": "#/entities/MembershipSettings" },
+      "description": "Admin-configurable VIP fees, renewal periods, commission rates, and payment instructions."
+    },
+    "/vipMemberships/{uid}": {
+      "schema": { "$ref": "#/entities/VipMembership" },
+      "description": "Presidential VIP Membership records gated by owner/admin access."
+    },
+    "/vipPayments/{paymentId}": {
+      "schema": { "$ref": "#/entities/VipPayment" },
+      "description": "Auditable VIP & Service Provider payment references (admin verification required)."
+    },
+    "/serviceProviderApps/{appId}": {
+      "schema": { "$ref": "#/entities/ServiceProviderApp" },
+      "description": "Official Service Provider applications restricted to active Presidential VIP Members."
+    },
+    "/officialProviders/{providerId}": {
+      "schema": { "$ref": "#/entities/OfficialProvider" },
+      "description": "Public searchable Global Service Provider Directory (approved & active only)."
+    },
+    "/vipVerifications/{code}": {
+      "schema": { "$ref": "#/entities/VipVerification" },
+      "description": "Public non-PII QR verification entries for VIP cards and Service Provider certificates."
+    },
+    "/vipCommissions/{recordId}": {
+      "schema": { "$ref": "#/entities/VipCommissionRecord" },
+      "description": "Commission and invoice ledger managed strictly by WBC Admin."
+    },
+    "/vipNotifications/{notifId}": {
+      "schema": { "$ref": "#/entities/VipNotification" },
+      "description": "Automated workflow notifications readable by recipient or admin."
+    },
+    "/vipAuditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/VipAuditLog" },
+      "description": "Immutable admin audit log records."
+    },
+    "/classifiedListings/{listingId}": {
+      "schema": { "$ref": "#/entities/ClassifiedListing" },
+      "description": "Real Estate, House, Shop, Plot, Rent, and Free OLX-style Services classified ads inside Marketplace (public reads limited to approved, admin manages all)."
+    },
+    "/businessDirectory/{businessId}": {
+      "schema": { "$ref": "#/entities/BusinessDirectoryEntry" },
+      "description": "Shared Global Business Directory profiles across wbcintl.com and wbcportal.com (public reads approved only; owner self-updates non-privileged fields; admin approves, verifies, and features)."
+    },
+    "/staffRoles/{uid}": {
+      "schema": { "$ref": "#/entities/StaffRole" },
+      "description": "7-role RBAC staff assignments managed strictly by Super Admin."
+    },
+    "/automationWorkflows/{workflowId}": {
+      "schema": { "$ref": "#/entities/AutomationWorkflow" },
+      "description": "Configurable trigger-condition-action workflows for WBC Automation Center."
+    },
+    "/automationRuns/{runId}": {
+      "schema": { "$ref": "#/entities/AutomationRun" },
+      "description": "Immutable execution history logs for workflow runs and manual draft handoffs."
+    },
+    "/automationTemplates/{templateId}": {
+      "schema": { "$ref": "#/entities/AutomationTemplate" },
+      "description": "Reusable email and WhatsApp message templates."
+    },
+    "/automationLeads/{leadId}": {
+      "schema": { "$ref": "#/entities/AutomationLead" },
+      "description": "CRM leads, pipeline stages, assignments, and follow-up dates."
+    },
+    "/automationTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/AutomationTask" },
+      "description": "Internal task assignments for WBC staff and coordinators."
+    },
+    "/automationNetworkMembers/{recordId}": {
+      "schema": { "$ref": "#/entities/AutomationNetworkMember" },
+      "description": "Business Coordinators, Global Ambassadors, Country JV, and City JV records."
+    },
+    "/automationCommissions/{entryId}": {
+      "schema": { "$ref": "#/entities/AutomationCommissionEntry" },
+      "description": "Verified-only commission ledger strictly blocking payouts on unverified transactions."
+    },
+    "/automationEvents/{regId}": {
+      "schema": { "$ref": "#/entities/AutomationEventRegistration" },
+      "description": "Event, summit, and conference registration records."
+    },
+    "/automationAuditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AutomationAuditLog" },
+      "description": "Append-only immutable audit log for all WBC Automation Center actions."
+    },
+    "/automationSettings/{configId}": {
+      "schema": { "$ref": "#/entities/AutomationSettings" },
+      "description": "Non-secret integration preferences (free mailto/wa.me modes)."
+    },
+    "/aiConversations/{convId}": {
+      "schema": { "$ref": "#/entities/AiConversation" },
+      "description": "Owner/Super-Admin private conversation threads for WBC AI Agents."
+    },
+    "/aiMessages/{msgId}": {
+      "schema": { "$ref": "#/entities/AiMessage" },
+      "description": "Immutable AI conversation messages scoped to owner and Super Admin."
+    },
+    "/aiActionRequests/{reqId}": {
+      "schema": { "$ref": "#/entities/AiActionRequest" },
+      "description": "Level 2 AI action requests reviewed by human Admin before entering WBC Automation Center."
+    },
+    "/aiAgentSettings/{agentId}": {
+      "schema": { "$ref": "#/entities/AiAgentSetting" },
+      "description": "Non-secret toggle, language, and limit settings for the 5 central AI agents."
+    },
+    "/aiKnowledgeBase/{entryId}": {
+      "schema": { "$ref": "#/entities/AiKnowledgeEntry" },
+      "description": "Approved public-safe WBC Knowledge Base entries managed by Admin."
+    },
+    "/aiActivityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AiActivityLog" },
+      "description": "Append-only immutable audit log of AI agent activity and access denials."
+    },
+    "/roomVoiceNotes/{voiceId}": {
+      "schema": { "$ref": "#/entities/RoomVoiceNote" },
+      "description": "Free-tier chunked audio voice message metadata for official WBC Community lounges."
+    },
+    "/roomVoiceNotes/{voiceId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/RoomVoiceNoteChunk" },
+      "description": "Compressed base64 slices of Community lounge voice notes."
+    },
+    "/roomFiles/{fileId}": {
+      "schema": { "$ref": "#/entities/RoomFile" },
+      "description": "Free-tier chunked document/image attachment metadata for official WBC Community lounges."
+    },
+    "/roomFiles/{fileId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/RoomFileChunk" },
+      "description": "Base64 slices of Community lounge documents and images."
+    },
+    "/chatCalls/{callId}": {
+      "schema": { "$ref": "#/entities/ChatCall" },
+      "description": "Free-tier WebRTC voice/video call signaling records between two WBC Chat members."
+    },
+    "/chatCalls/{callId}/candidates/{candId}": {
+      "schema": { "$ref": "#/entities/ChatCallCandidate" },
+      "description": "WebRTC ICE candidates for an active WBC Chat peer-to-peer call."
+    }
+  }
+}

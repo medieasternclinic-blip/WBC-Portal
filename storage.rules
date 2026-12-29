@@ -1,0 +1,60 @@
+rules_version = '2';
+
+// Firebase Storage Security Rules for WBC International Chat
+// Publish these rules in Firebase Console -> Storage -> Rules
+// (Project: vigilant-totality-1c43l)
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Default deny everything unlisted
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isVerified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified()
+        && request.auth.token.email in ['wbcisd@gmail.com', 'drabufrazpk@gmail.com'];
+    }
+
+    function isValidUploadSize() {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 104857600; // 100 MB max per file
+    }
+
+    // Official WBC Community Rooms (up to 100 MB, any file type)
+    match /chat_uploads/rooms/{roomId}/{fileName} {
+      allow read: if isVerified();
+
+      allow create: if isVerified()
+        && isValidUploadSize()
+        && request.resource.metadata != null
+        && request.resource.metadata.uploaderUid == request.auth.uid;
+
+      allow delete: if isVerified()
+        && (isAdmin()
+          || (resource.metadata != null && resource.metadata.uploaderUid == request.auth.uid));
+
+      allow update: if false;
+    }
+
+    // Direct & Group Conversations (up to 100 MB, any file type)
+    match /chat_uploads/conversations/{convId}/{fileName} {
+      allow read: if isVerified();
+
+      allow create: if isVerified()
+        && isValidUploadSize()
+        && request.resource.metadata != null
+        && request.resource.metadata.uploaderUid == request.auth.uid;
+
+      allow delete: if isVerified()
+        && (isAdmin()
+          || (resource.metadata != null && resource.metadata.uploaderUid == request.auth.uid));
+
+      allow update: if false;
+    }
+  }
+}
